@@ -1,0 +1,48 @@
+/* What the home page and the game page share: the game's own colours, typeface, buttons and key caps.
+   Lime means "your goal", orange is the tether and whatever you press, blue is air, red is danger. Same as in the game. */
+@font-face { font-family: "Chakra Petch"; font-weight: 500; font-display: swap; src: url(fonts/ChakraPetch-Medium.woff2) format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600 700; font-display: swap; src: url(fonts/ChakraPetch-SemiBold.woff2) format("woff2"); }
+
+:root {
+  --ink: #0d131a; --ink-soft: #1b2630; --paper: #eef1ea; --mist: #a9b8bc;
+  --signal: #ff7a2f; --signal-lit: #ff9457; --lamp: #ffdfa0; --goal: #c8ff3e; --refuge: #5cc8ff; --danger: #ff5a4d;
+  --panel: rgb(13 19 26 / .86);
+  --edge: clamp(20px, 4.4vw, 84px);
+  color-scheme: dark;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--paper); font: 500 1.0625rem/1.55 "Chakra Petch", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-weight: 600; line-height: 1.08; text-wrap: balance; }
+p { text-wrap: pretty; }
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 52px; padding: .55em 1.5em;
+  border: 0; border-radius: 3px; background: var(--signal); color: var(--ink);
+  font: 600 1.125rem/1.2 "Chakra Petch", "Segoe UI", system-ui, sans-serif; letter-spacing: .02em; text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color .15s;
+}
+.button:hover { background: var(--signal-lit); }
+.button:active { background: #e8661d; }
+.button.quiet { background: var(--panel); color: var(--paper); box-shadow: inset 0 0 0 1px rgb(238 241 234 / .28); }
+.button.quiet:hover { background: var(--ink-soft); box-shadow: inset 0 0 0 1px rgb(238 241 234 / .6); }
+
+.keys { display: grid; gap: .5rem 1.4rem; }
+.keys > div { display: grid; grid-template-columns: 8.4em 1fr; align-items: center; gap: .9rem; }
+.keys dt { display: flex; gap: 4px; }
+.keys dd { color: var(--paper); line-height: 1.3; }
+kbd {
+  display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; padding: 0 .5em; border-radius: 3px;
+  background: var(--ink-soft); box-shadow: inset 0 0 0 1px rgb(238 241 234 / .22), inset 0 -2px 0 rgb(0 0 0 / .35);
+  color: var(--paper); font: 600 .9em/1 "Chakra Petch", "Segoe UI", system-ui, sans-serif; white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

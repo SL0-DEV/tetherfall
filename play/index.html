@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-state="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d131a">
+  <title>Play Tetherfall</title>
+  <meta name="description" content="Play Tetherfall in your browser. Bring a keyboard and a mouse.">
+  <link rel="canonical" href="https://sl0-dev.github.io/tetherfall/play/">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="preload" href="../assets/fonts/ChakraPetch-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="play.css">
+  <script src="play.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="tool" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg><span>Tetherfall</span></a>
+    <button class="tool" id="show-keys" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3zM6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M7.5 14h9"/></svg><span>Controls</span></button>
+    <button class="tool fill" type="button" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" tabindex="-1" aria-label="The game"></canvas>
+
+    <section id="gate" aria-labelledby="name">
+      <img class="view" src="../assets/title.jpg" alt="">
+      <div class="intro">
+        <h1 id="name">Tetherfall</h1>
+        <p class="lead">A rescue ship needs 12 calm seconds to land.<br>You have to find out which 12.</p>
+        <div class="fetch">
+          <div id="line" role="progressbar" aria-label="Download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path class="dot" d="M12 8.5 15.5 12 12 15.5 8.5 12z"/></svg></div>
+          <p class="figures"><span id="status" role="status">Downloading the game</span><span id="amount" aria-hidden="true"></span></p>
+        </div>
+        <div class="actions">
+          <button class="button" id="play-full" type="button">Play in full screen</button>
+          <button class="button quiet" id="play-here" type="button">Play in this window</button>
+        </div>
+        <div class="phone">
+          <p>Tetherfall is played with a keyboard and a mouse, so open this page on a computer.</p>
+          <a class="button" href="../#trailer">Watch the trailer</a>
+          <button class="button quiet" id="load-anyway" type="button">Load it anyway</button>
+        </div>
+      </div>
+      <div class="brief">
+        <div>
+          <h2>Your job at each site</h2>
+          <ol class="steps">
+            <li>Reach the crashed probe</li>
+            <li>Take its recorder</li>
+            <li>Carry it to your lander</li>
+            <li>Find 12 calm seconds</li>
+            <li>Watch the rescue land</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Controls</h2>
+          <dl class="keys" id="key-list">
+            <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>walk</dd></div>
+            <div><dt><kbd>Mouse</kbd></dt><dd>look</dd></div>
+            <div><dt><kbd>Space</kbd></dt><dd>jump</dd></div>
+            <div><dt><kbd>Left click</kbd></dt><dd>attach or release the tether</dd></div>
+            <div><dt><kbd>Right mouse</kbd></dt><dd>hold to reel in</dd></div>
+            <div><dt><kbd>Shift</kbd></dt><dd>brace against a gust</dd></div>
+            <div><dt><kbd>E</kbd></dt><dd>use, or move the line</dd></div>
+            <div><dt><kbd>Q</kbd></dt><dd>hold to scan</dd></div>
+            <div><dt><kbd>Esc</kbd><kbd>P</kbd></dt><dd>pause, get the mouse back</dd></div>
+            <div><dt><kbd>F</kbd></dt><dd>full screen</dd></div>
+          </dl>
+        </div>
+      </div>
+      <noscript><p class="noscript">The game needs JavaScript. Switch it on and load this page again.</p></noscript>
+    </section>
+
+    <p id="later" role="status" hidden></p>
+
+    <section id="problem" role="alert" hidden>
+      <h2></h2>
+      <p></p>
+      <div class="actions"><button class="button" id="again" type="button">Try again</button><a class="button quiet" href="../">Back to the site</a></div>
+    </section>
+  </main>
+
+  <dialog id="keys" aria-labelledby="keys-title">
+    <form method="dialog"><h2 id="keys-title">Controls</h2><button class="tool" type="submit" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    <p>You can change the keys in the game’s settings.</p>
+  </dialog>
+</body>
+</html>

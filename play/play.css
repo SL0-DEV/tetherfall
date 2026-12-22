@@ -1,0 +1,104 @@
+html, body { height: 100%; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; background: var(--ink); }
+
+/* The bar stays while the game runs in the window. In full screen only the stage is left. */
+.bar { display: flex; align-items: center; gap: 4px; padding: 0 clamp(4px, 1vw, 14px); min-height: 46px; background: var(--ink); }
+.tool {
+  display: inline-flex; align-items: center; gap: .55em; min-height: 44px; padding: 0 .85em; border: 0; border-radius: 3px; background: none; color: var(--paper);
+  font: 600 1rem/1 "Chakra Petch", "Segoe UI", system-ui, sans-serif; text-decoration: none; cursor: pointer;
+}
+.tool:hover { background: var(--ink-soft); }
+.tool:focus-visible { outline-offset: -2px; }
+.tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.bar a.tool { margin-right: auto; }
+.tool.fill { color: var(--signal-lit); }
+
+#stage { position: relative; min-height: 0; overflow: hidden; background: var(--ink); }
+#game { position: absolute; inset: 0; display: block; width: 100%; height: 100%; outline: 0; background: var(--ink); }
+
+/* ---- Before the game ---- */
+#gate {
+  position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: minmax(max-content, 1fr) auto; overflow: auto;
+  transition: opacity .5s, visibility 0s .5s;
+}
+[data-state="playing"] #gate, [data-state="broken"] #gate { opacity: 0; visibility: hidden; }
+.view { position: fixed; inset: 46px 0 0; z-index: -2; width: 100%; height: calc(100% - 46px); object-fit: cover; object-position: 60% 45%; }
+.filled .view { top: 0; height: 100%; }
+#gate::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgb(13 19 26 / .78), rgb(13 19 26 / .5) 34%, transparent 62%);
+}
+.intro { align-self: center; width: min(100%, 620px + 2 * var(--edge)); padding: 24px var(--edge); }
+.intro h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); letter-spacing: .05em; text-transform: uppercase; line-height: 1; }
+.lead { margin-top: .9rem; color: var(--lamp); font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.4; }
+
+/* One place for three things: the download, the buttons, the note for phones. */
+.fetch, .actions, .phone { margin-top: clamp(1.4rem, 3.4vh, 2.4rem); min-height: 60px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+#gate .actions, .phone { display: none; }
+[data-state="ready"] .fetch, [data-state="phone"] .fetch { display: none; }
+[data-state="ready"] #gate .actions { display: flex; }
+[data-state="phone"] .phone { display: flex; flex-wrap: wrap; gap: 14px 12px; }
+.phone p { flex-basis: 100%; }
+
+#line { --at: 0; position: relative; height: 22px; margin-right: 6px; }
+#line::before, #line i { content: ""; position: absolute; left: 0; top: 10px; height: 2px; width: calc(100% - 22px); background: rgb(238 241 234 / .28); }
+#line i { top: 9px; height: 4px; border-radius: 2px; background: var(--signal); transform: scaleX(var(--at)); transform-origin: 0 50%; }
+#line b { position: absolute; top: 4px; left: calc((100% - 22px) * var(--at) - 7px); width: 14px; height: 14px; border: 3px solid var(--signal); border-radius: 50%; background: var(--ink); }
+#line svg { position: absolute; right: 0; top: -1px; width: 24px; height: 24px; fill: rgb(13 19 26 / .6); stroke: var(--goal); stroke-width: 2; }
+#line .dot { fill: var(--goal); stroke: none; }
+/* Only size and opacity: those two keep moving while the browser is busy starting the game. */
+[data-state="starting"] #line b { background: var(--signal); animation: hold .8s ease-in-out infinite alternate; will-change: transform, opacity; }
+@keyframes hold { to { transform: scale(1.6); opacity: .45; } }
+.figures { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+
+.brief { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 3.2fr); gap: 1.4rem clamp(1.6rem, 4vw, 4.5rem); padding: clamp(16px, 2.6vh, 28px) var(--edge) clamp(18px, 3vh, 32px); background: var(--panel); font-size: 1rem; }
+.brief h2 { margin-bottom: .8rem; font-size: 1.15rem; }
+.steps li { position: relative; padding: 0 0 .42rem 1.75rem; line-height: 1.35; }
+.steps li::before { content: ""; position: absolute; left: 1px; top: .32em; width: 9px; height: 9px; border: 2px solid var(--goal); border-radius: 50%; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: calc(.32em + 14px); bottom: calc(-.32em + 1px); width: 1px; background: rgb(200 255 62 / .5); }
+.steps li:last-child { padding-bottom: 0; }
+/* Five rows, like the five steps beside them. The second column holds short keys and stands close to the first. */
+.brief .keys { --wide: 8.4em; --short: 5.4em; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: max-content; justify-content: start; gap: .42rem clamp(1.6rem, 4vw, 4.5rem); }
+.brief .keys > div { grid-template-columns: var(--wide) 1fr; }
+.brief .keys > div:nth-child(n+6) { grid-template-columns: var(--short) 1fr; }
+
+/* ---- While it runs ---- */
+#later { position: absolute; left: 50%; bottom: 26px; z-index: 1; padding: .5em 1em; transform: translateX(-50%); border-radius: 3px; background: var(--panel); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+
+#problem { position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; justify-items: start; gap: 1rem; padding: 24px var(--edge); background: var(--ink); }
+#problem h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); }
+#problem p { max-width: 36rem; }
+#problem .actions { margin-top: .6rem; }
+
+#keys { width: min(94vw, 500px); max-height: 92vh; padding: 20px 24px 24px; border: 0; border-radius: 4px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 1px rgb(238 241 234 / .18), 0 24px 80px rgb(0 0 0 / .6); }
+#keys::backdrop { background: rgb(13 19 26 / .66); }
+#keys form { display: flex; align-items: center; justify-content: space-between; margin: 0 -10px 12px 0; }
+#keys h2 { font-size: 1.5rem; }
+#keys > p { margin-top: 1.1rem; color: var(--mist); }
+
+.noscript { position: absolute; inset: auto 0 0; padding: 1rem var(--edge); background: var(--signal); color: var(--ink); }
+
+@media (max-width: 1100px) { .brief .keys { --wide: 7.6em; --short: 4.7em; column-gap: 1.6rem; } .brief .keys > div { gap: .7rem; } }
+@media (max-width: 900px) {
+  .brief { grid-template-columns: 1fr; }
+  .view { object-position: 72% 40%; }
+  /* The words take the whole width here, so all of the picture steps back behind them. */
+  #gate::before { background: linear-gradient(90deg, rgb(13 19 26 / .76), rgb(13 19 26 / .56)); }
+}
+@media (max-width: 660px) { .brief .keys { grid-auto-flow: row; grid-template-rows: none; } .brief .keys > div:nth-child(n) { grid-template-columns: var(--wide) 1fr; } }
+@media (max-width: 560px) {
+  .tool { padding: 0 .6em; }
+  .bar #show-keys span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .button { width: 100%; }
+}
+/* A low window keeps the name, the progress and the buttons. The controls are one click away in the bar. */
+@media (max-height: 640px) and (min-width: 1001px) {
+  .brief { grid-template-columns: 1fr; }
+  .brief > :first-child { display: none; }
+  .brief .keys { grid-template-rows: repeat(4, auto); }
+  .brief .keys > div:nth-child(n+5) { grid-template-columns: 7em 1fr; }
+  .brief .keys > div:nth-child(n+9) { grid-template-columns: var(--short) 1fr; }
+}
+@media (max-height: 860px) and (max-width: 1000px) and (min-width: 661px) { .brief { grid-template-columns: 1fr; } .brief > :first-child { display: none; } }
+@media (max-height: 520px) { .brief { display: none; } }

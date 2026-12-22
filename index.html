@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Tetherfall, a rescue game in your browser</title>
+  <meta name="description" content="A rescue ship needs 12 calm seconds to land. You have to find out which 12. A first-person survival game about storms and a tether, free in your browser.">
+  <meta name="theme-color" content="#0d131a">
+  <link rel="canonical" href="https://sl0-dev.github.io/tetherfall/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sl0-dev.github.io/tetherfall/">
+  <meta property="og:title" content="Tetherfall">
+  <meta property="og:description" content="A rescue ship needs 12 calm seconds to land. You have to find out which 12. Play it in your browser.">
+  <meta property="og:image" content="https://sl0-dev.github.io/tetherfall/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An astronaut on a mirror-flat salt sea looks at a black hole while a rescue ship lands beside six people.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preload" href="assets/fonts/ChakraPetch-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ChakraPetch-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/home.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#job">Skip to what you do in the game</a>
+
+  <header class="bar" id="bar">
+    <a class="name" href="#top">Tetherfall</a>
+    <nav aria-label="On this page"><a href="#job">Your job</a><a href="#sites">Sites</a><a href="#trailer">Trailer</a><a href="#controls">Controls</a></nav>
+    <a class="button" href="play/">Play</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="view" id="view">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/hero-small.webp">
+          <img src="assets/hero.webp" width="1920" height="864" alt="An astronaut stands on a mirror-flat salt sea in front of a black hole, tied to a rock by an orange line. Six people wait further out." fetchpriority="high">
+        </picture>
+        <video id="storm" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <video id="rescue" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
+
+      <div class="intro">
+        <h1 id="name">Tetherfall</h1>
+        <div class="text">
+          <p class="lead">A rescue ship needs 12 calm seconds to land.<br>You have to find out which 12.</p>
+          <p class="actions"><a class="button" href="play/">Play in your browser</a><a class="button quiet" href="#trailer">Watch the trailer</a></p>
+          <p class="note">Free. Bring a keyboard and a mouse.</p>
+        </div>
+      </div>
+
+      <div class="record" id="record">
+        <div class="row">
+          <h2>Try it: put the 12-second window where the wind stays calm</h2>
+          <p class="span"><output id="span">2 s to 14 s</output></p>
+        </div>
+        <div class="graph" id="graph">
+          <div class="spans" id="spans" aria-hidden="true"></div>
+          <svg id="wave" viewBox="0 0 2600 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="window" id="window" role="slider" tabindex="0" aria-label="12-second window" aria-valuemin="0" aria-valuemax="14" aria-valuenow="2" aria-valuetext="2 to 14 seconds"><span id="window-label">12 seconds</span></div>
+          <i class="head" id="head" aria-hidden="true"></i>
+        </div>
+        <div class="scale" id="scale" aria-hidden="true"></div>
+        <div class="row">
+          <p class="verdict" id="verdict" role="status"></p>
+          <button class="hold" id="hold" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M7.5 4.5 19 12 7.5 19.5z"/></svg><span>Pause</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="job" id="job" aria-labelledby="job-title">
+      <div class="head-text">
+        <h2 id="job-title">Your job at each site</h2>
+        <p>You are Anchor, the one outside. Wren flies the rescue ship, stays on the radio, and will not come down until you say when.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li>
+          <figure><img src="assets/step-1.webp" width="1200" height="675" loading="lazy" alt="Through the visor: a green beam rises from the crashed probe, 149 metres away across the salt."></figure>
+          <h3>Reach the crashed probe</h3>
+          <p>It recorded the last safe landing. Follow the green beam.</p>
+        </li>
+        <li>
+          <figure><img src="assets/step-2.webp" width="1200" height="675" loading="lazy" alt="Inside the wreck: the recorder glows on a desk."></figure>
+          <h3>Take its recorder</h3>
+          <p>The glowing core on the desk. You get a breath of fresh air in here, too.</p>
+        </li>
+        <li>
+          <figure><img src="assets/step-3.webp" width="1200" height="675" loading="lazy" alt="Hanging on the tether above a cavern full of glowing seed pods."></figure>
+          <h3>Carry it to your lander</h3>
+          <p>Every few seconds the weather hits. Hook your line into an anchor, reel in, brace, and let go at the right moment.</p>
+        </li>
+        <li>
+          <figure><img src="assets/step-4.webp" width="1200" height="675" loading="lazy" alt="The forecast console: the 12-second window lies on the calm part of the recording."></figure>
+          <h3>Find 12 calm seconds</h3>
+          <p>Lay the window over the recording and send it. If you are wrong, the ship has to break off with people on the ramp.</p>
+        </li>
+        <li>
+          <figure><img src="assets/step-5.webp" width="1200" height="675" loading="lazy" alt="The rescue ship touches down and people run for the ramp."></figure>
+          <h3>Watch the rescue land</h3>
+          <p>It comes down in the seconds you picked, and everyone runs.</p>
+        </li>
+      </ol>
+      <svg class="line" id="line" aria-hidden="true"><path class="shade"/><path class="rope"/><g class="hook"><circle r="9"/></g></svg>
+      <svg class="goal" id="goal" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 24 24 45 3 24z"/><path class="dot" d="M24 16.5 31.5 24 24 31.5 16.5 24z"/></svg>
+    </section>
+
+    <section class="sites" id="sites" aria-label="The three sites">
+      <article class="site sift">
+        <picture><source media="(max-width: 760px)" srcset="assets/sift-small.webp"><img src="assets/sift.webp" width="2400" height="1200" loading="lazy" alt="Ribs of rock stand in a frozen salt sea under a black hole."></picture>
+        <div>
+          <h2>Sift</h2>
+          <p class="who"><svg class="people" viewBox="0 0 168 30" aria-hidden="true"><use href="#person" x="0"/><use href="#person" x="22"/><use href="#person" x="44"/><use href="#person" x="66"/><use href="#person" x="88"/><use href="#person" x="110"/><use class="lost" href="#person" x="142"/></svg>Halite survey, 6 people. Pilot Ilse Marrow is missing.</p>
+          <p>Every few seconds the salt lifts and scours the flats in one direction. Hook into a rib of rock, or stand behind it.</p>
+        </div>
+      </article>
+      <article class="site canopy">
+        <picture><source media="(max-width: 760px)" srcset="assets/canopy-small.webp"><img src="assets/canopy.webp" width="2400" height="1200" loading="lazy" alt="A forest of glowing plants hangs from the ceiling of a cavern."></picture>
+        <div>
+          <h2>Canopy</h2>
+          <p class="who"><svg class="people" viewBox="0 0 146 30" aria-hidden="true"><use href="#person" x="0"/><use href="#person" x="22"/><use href="#person" x="44"/><use href="#person" x="66"/><use href="#person" x="88"/><use class="lost" href="#person" x="120"/></svg>Understory team, 5 people. Pilot Teodor Vance is missing.</p>
+          <p>The forest hangs from the ceiling and the wreck lies sixty metres below. When the vents open, they throw you back up.</p>
+        </div>
+      </article>
+      <article class="site narrows">
+        <picture><source media="(max-width: 760px)" srcset="assets/narrows-small.webp"><img src="assets/narrows.webp" width="2400" height="1200" loading="lazy" alt="A broken bridge crosses a violet ravine full of crystals."></picture>
+        <div>
+          <h2>Narrows</h2>
+          <p class="who"><svg class="people" viewBox="0 0 190 30" aria-hidden="true"><use href="#person" x="0"/><use href="#person" x="22"/><use href="#person" x="44"/><use href="#person" x="66"/><use href="#person" x="88"/><use href="#person" x="110"/><use href="#person" x="132"/><use class="lost" href="#person" x="164"/></svg>Bridge crew Tern, 7 people. Pilot Amara Quill is missing.</p>
+          <p>The bridge is gone and a moon passes close overhead. Let it pull you off your feet, swing round the arch, and let go at the top.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="trailer" id="trailer" aria-labelledby="trailer-title">
+      <h2 id="trailer-title">Trailer</h2>
+      <div class="film">
+        <video id="film" controls playsinline preload="none" poster="assets/trailer.webp" width="1280" height="720" aria-label="Trailer, 43 seconds, with sound">
+          <source src="assets/trailer.av1.mp4" type='video/mp4; codecs="av01.0.09M.10, mp4a.40.2"'>
+          <source src="assets/trailer.mp4" type="video/mp4">
+        </video>
+        <button class="button" id="film-start" type="button" aria-label="Play the trailer, 43 seconds, with sound" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15L20 12z"/></svg><span>Play, 43 seconds</span></button>
+      </div>
+    </section>
+
+    <section class="controls" id="controls" aria-labelledby="controls-title">
+      <div>
+        <h2 id="controls-title">Controls</h2>
+        <dl class="keys">
+          <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>walk</dd></div>
+          <div><dt><kbd>Mouse</kbd></dt><dd>look</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>jump</dd></div>
+          <div><dt><kbd>Left click</kbd></dt><dd>attach or release the tether</dd></div>
+          <div><dt><kbd>Right mouse</kbd></dt><dd>hold to reel in</dd></div>
+          <div><dt><kbd>Shift</kbd></dt><dd>brace against a gust</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>use, or move the line to the next anchor</dd></div>
+          <div><dt><kbd>Q</kbd></dt><dd>hold to scan</dd></div>
+          <div><dt><kbd>Esc</kbd><kbd>P</kbd></dt><dd>pause</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd>full screen</dd></div>
+        </dl>
+        <p class="note">You can change the keys in the settings.</p>
+      </div>
+      <div>
+        <h2>Before you start</h2>
+        <ul class="facts">
+          <li>It runs in the browser. There is nothing to install and no account.</li>
+          <li id="size">The title is up after about 25 MB. The rest follows while you look around.</li>
+          <li>You need a computer with a keyboard, a mouse and a graphics chip. The game picks a picture quality that runs smoothly on yours.</li>
+          <li>Your expedition is saved in this browser. Come back later and press Continue.</li>
+          <li>Headphones are a good idea.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="last" aria-label="Play Tetherfall">
+      <picture><source media="(max-width: 760px)" srcset="assets/leaving-small.webp"><img src="assets/leaving.webp" width="1920" height="1080" loading="lazy" alt="The rescue ship flies past the black hole on its way home."></picture>
+      <div>
+        <p>18 people are waiting. Twelve seconds is plenty, once you know which twelve.</p>
+        <a class="button" href="play/">Play Tetherfall</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Tetherfall is made with Unity. The typeface is <a href="assets/fonts/OFL.txt">Chakra Petch</a>.</p>
+    <p><a href="https://github.com/SL0-DEV/tetherfall/issues">Report a problem on GitHub</a></p>
+  </footer>
+
+  <svg hidden aria-hidden="true"><symbol id="person" viewBox="0 0 18 30" width="18" height="30"><path d="M9 1a5 5 0 0 1 5 5v1.5a5 5 0 0 1-1.3 3.4C15 12 16.500 13.800 16.500 16v5h-2.600v8h-4v-7h-1.800v7h-4v-8H1.500v-5c0-2.200 1.500-4 3.800-5.100A5 5 0 0 1 4 7.500V6a5 5 0 0 1 5-5z"/><path class="visor" d="M6.200 5.200h5.600v2.900H6.200z"/></symbol></svg>
+</body>
+</html>

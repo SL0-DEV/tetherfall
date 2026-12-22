@@ -1,0 +1,145 @@
+{
+    "build": "f70561d0cf",
+    "product": "Tetherfall",
+    "version": "0.1.0",
+    "first": [
+        "Build/globalgamemanagers",
+        "Build/globalgamemanagers.assets",
+        "Build/level0",
+        "Build/resources.assets",
+        "Build/Resources/unity_builtin_extra",
+        "Build/RuntimeInitializeOnLoads.json",
+        "Build/ScriptingAssemblies.json",
+        "Build/sharedassets0.assets",
+        "Build/sharedassets0.resource",
+        "Build/boot.config",
+        "Build/Il2CppData/Metadata/global-metadata.dat",
+        "Build/Resources/unity default resources"
+    ],
+    "later": [
+        "Build/level1",
+        "Build/sharedassets1.assets",
+        "Build/sharedassets1.resource",
+        "Build/level2",
+        "Build/sharedassets2.assets",
+        "Build/level3",
+        "Build/sharedassets3.assets"
+    ],
+    "files": [
+        {
+            "name": "boot.config",
+            "raw": 114,
+            "packed": 130
+        },
+        {
+            "name": "globalgamemanagers",
+            "raw": 100036,
+            "packed": 49180
+        },
+        {
+            "name": "globalgamemanagers.assets",
+            "raw": 3081768,
+            "packed": 1080900
+        },
+        {
+            "name": "Il2CppData/Metadata/global-metadata.dat",
+            "raw": 4792204,
+            "packed": 1360870
+        },
+        {
+            "name": "level0",
+            "raw": 347240,
+            "packed": 40318
+        },
+        {
+            "name": "level1",
+            "raw": 668260,
+            "packed": 80388
+        },
+        {
+            "name": "level2",
+            "raw": 667204,
+            "packed": 79939
+        },
+        {
+            "name": "level3",
+            "raw": 750612,
+            "packed": 92037
+        },
+        {
+            "name": "resources.assets",
+            "raw": 381300,
+            "packed": 191119
+        },
+        {
+            "name": "Resources/unity default resources",
+            "raw": 464640,
+            "packed": 128225
+        },
+        {
+            "name": "Resources/unity_builtin_extra",
+            "raw": 1618584,
+            "packed": 192096
+        },
+        {
+            "name": "RuntimeInitializeOnLoads.json",
+            "raw": 4798,
+            "packed": 723
+        },
+        {
+            "name": "ScriptingAssemblies.json",
+            "raw": 4273,
+            "packed": 916
+        },
+        {
+            "name": "sharedassets0.assets",
+            "raw": 34339128,
+            "packed": 11578255
+        },
+        {
+            "name": "sharedassets0.resource",
+            "raw": 1095455,
+            "packed": 1081790
+        },
+        {
+            "name": "sharedassets1.assets",
+            "raw": 16672184,
+            "packed": 5858548
+        },
+        {
+            "name": "sharedassets1.resource",
+            "raw": 3588557,
+            "packed": 3500318
+        },
+        {
+            "name": "sharedassets2.assets",
+            "raw": 24886592,
+            "packed": 10161896
+        },
+        {
+            "name": "sharedassets3.assets",
+            "raw": 14296600,
+            "packed": 5660223
+        },
+        {
+            "name": "Web.framework.js",
+            "raw": 341515,
+            "packed": 77145
+        },
+        {
+            "name": "Web.loader.js",
+            "raw": 19385,
+            "packed": 7295
+        },
+        {
+            "name": "Web.wasm",
+            "raw": 32637867,
+            "packed": 9883740
+        },
+        {
+            "name": "shaders.json",
+            "raw": 897017,
+            "packed": 105395
+        }
+    ]
+}
