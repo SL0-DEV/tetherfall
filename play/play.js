@@ -2,6 +2,7 @@
 // Loads the game, unpacks it while it downloads, and looks after everything a browser can take away from it:
 // the connection, the mouse, the full screen and the graphics chip.
 (() => {
+  if (window.TetherfallPage) return; // index.html fetches this file a second time when it seems lost
   const $ = id => document.getElementById(id);
   const root = document.documentElement, stage = $('stage'), canvas = $('game'), gate = $('gate');
   const status = $('status'), amount = $('amount'), line = $('line'), problem = $('problem'), keys = $('keys'), later = $('later');
@@ -19,12 +20,26 @@
 
   const typeOf = name => name.endsWith('.wasm') ? 'application/wasm' : name.endsWith('.js') ? 'text/javascript' : 'application/octet-stream';
 
+  // Some connections die without a word: nothing comes, and nothing says that nothing will. So the page listens. When files are due and
+  // none of them has moved for this many seconds, it lets go of them all and asks again. Requests with and without credentials never
+  // share a connection, so changing from one to the other gets away from the dead one.
+  const PATIENCE = 10, due = new Set();
+  let quiet = 0, detour = false;
+  const ask = (url, how) => send(url, { credentials: detour ? 'omit' : 'same-origin', ...how });
+  setInterval(() => {
+    quiet = due.size ? quiet + 1 : 0;
+    if (quiet < PATIENCE) return;
+    quiet = 0; detour = !detour;
+    for (const request of due) request.abort(new Error('Nothing came'));
+  }, 1000);
+
   /** The packed bytes of one file. When the connection drops, it carries on from the byte where it stopped. */
   function packed(file) {
     const url = `Build/${file.name.split('/').map(encodeURIComponent).join('/')}.gz?v=${build}`;
-    let at = 0, skip = 0, tries = 0, reader = null;
+    let at = 0, skip = 0, tries = 0, reader = null, request = null;
     const connect = async () => {
-      const answer = await send(url, at ? { headers: { Range: `bytes=${at}-` } } : undefined);
+      const answer = await ask(url, { signal: request.signal, headers: at ? { Range: `bytes=${at}-` } : {} });
+      quiet = 0;
       if (!answer.ok) throw Object.assign(new Error(`${file.name} answered ${answer.status}`), { final: answer.status === 404 });
       skip = at && answer.status === 200 ? at : 0;
       reader = answer.body.getReader();
@@ -33,15 +48,19 @@
       async pull(out) {
         for (;;) {
           try {
-            if (!reader) await connect();
-            const { done, value } = await reader.read();
-            if (done) {
-              if (at < file.packed) throw new Error(`${file.name} ended early`);
+            if (at >= file.packed) {
+              reader?.read().catch(() => { }); // only the end mark is left, and nobody has to wait for that
               // The game begins as soon as its code is complete. It has to find its shaders ready.
               if (file.name === 'Web.wasm') await Promise.race([shaders, pause(9000)]);
               out.close();
               return;
             }
+            if (!reader) request = new AbortController();
+            due.add(request);
+            if (!reader) await connect();
+            const { done, value } = await reader.read();
+            due.delete(request);
+            if (done) throw new Error(`${file.name} ended early`);
             const part = skip ? value.subarray(Math.min(skip, value.length)) : value;
             skip -= value.length - part.length;
             if (!part.length) continue;
@@ -50,6 +69,7 @@
             out.enqueue(part);
             return;
           } catch (error) {
+            due.delete(request);
             reader = null;
             if (error.final || ++tries > 6) {
               console.error(error);
@@ -58,7 +78,7 @@
               return;
             }
             (state === 'loading' ? status : later).textContent = 'Connection lost, trying again';
-            await pause(500 * tries * tries);
+            if (!request.signal.aborted) await pause(500 * tries * tries);
           }
         }
       },
@@ -77,6 +97,7 @@
   };
 
   function arrived(file, bytes) {
+    quiet = 0;
     file.have += bytes;
     if (!file.first) { waiting(); return; }
     have += bytes;
@@ -164,11 +185,12 @@
 
   /** The list of files that make up the game. Always asked for afresh, so nobody gets half of an old build. */
   async function contents() {
-    for (let tries = 0; tries < 4; tries++) {
+    for (let tries = 0; tries < 5; tries++) {
       try {
-        const answer = await send('Build/build.json', { cache: 'no-cache' });
+        const answer = await ask('Build/build.json', { cache: 'no-cache', signal: AbortSignal.timeout(5000 + 3000 * tries) });
         if (answer.ok) return await answer.json();
-      } catch (error) { console.warn(error.message); }
+      } catch (error) { console.warn(error.message); detour = !detour; }
+      status.textContent = 'Connection lost, trying again';
       await pause(600 * (tries + 1));
     }
     return null;
@@ -230,13 +252,13 @@
   // ---- Full screen ---------------------------------------------------------------------------------------
 
   const filled = () => document.fullscreenElement || document.webkitFullscreenElement || null;
-  const ask = stage.requestFullscreen || stage.webkitRequestFullscreen;
-  const canFill = !!ask && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const grow = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  const canFill = !!grow && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
 
   async function enter() {
     if (!canFill || filled()) return;
     try {
-      await ask.call(stage, { navigationUI: 'hide' });
+      await grow.call(stage, { navigationUI: 'hide' });
       // Where the browser allows it, Esc pauses the game instead of throwing the player out of the full screen. Holding Esc still leaves.
       await navigator.keyboard?.lock?.(['Escape']);
     } catch (error) { console.warn('Full screen:', error.message); }

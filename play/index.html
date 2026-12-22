@@ -12,6 +12,14 @@
   <link rel="stylesheet" href="../assets/base.css">
   <link rel="stylesheet" href="play.css">
   <script src="play.js" defer></script>
+  <script>
+    // A connection can die without a word. If play.js is not here by now, it is fetched once more over another one.
+    setTimeout(async () => {
+      if (window.TetherfallPage) return;
+      const code = await (await fetch('play.js?again', { credentials: 'omit' })).text();
+      document.head.append(Object.assign(document.createElement('script'), { textContent: code }));
+    }, 7000);
+  </script>
 </head>
 <body>
   <header class="bar">
